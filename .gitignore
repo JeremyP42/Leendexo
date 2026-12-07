@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# Release-only repository
+#
+# Source code, tests, build scripts, caches and local data are not published.
+# Only the ready-to-use release artifacts, top-level README files and license
+# notices are tracked.
+# ---------------------------------------------------------------------------
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/README_rus.md
+!/LICENSE
+!/THIRD_PARTY_LICENSES.md
+!/build/
+!/build/**
