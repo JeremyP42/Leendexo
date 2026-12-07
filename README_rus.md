@@ -3,21 +3,24 @@
 **Локальный полнотекстовый поиск по документам, архивам, почте и исходному коду.**  
 Rust · Tantivy · SQLite · Axum · React · Tauri 2
 
-[English](README.md) · [Последняя сборка](#скачать) · [Лицензия](LICENSE)
+[Руководство по интерфейсу](docs/ui-guide_rus.md) · [Настройки](docs/settings_rus.md) · [HTTP API](docs/api_rus.md) · [Устранение неполадок](docs/troubleshooting_rus.md) · [English](README.md) · [Последняя сборка](#скачать) · [Лицензия](LICENSE)
 
-> Это репозиторий **только с готовыми сборками**. Здесь публикуются Windows-пакеты и README;
-> исходный код приложения не публикуется.
+![Leendexo — демонстрация поиска](docs/assets/leendexo-demo.gif)
+
+> Это репозиторий **только с релизами**. Здесь публикуются README, описание релизов и лицензии;
+> готовые Windows-сборки прикрепляются к релизам на GitHub. Исходный код и результаты сборки в
+> репозитории не публикуются.
 
 ## Последний релиз — 2.7.55
 
 | Скачать | Размер |
 |---|---:|
-| [Leendexo-2.7.55-win64.zip](build/2.7.55/Leendexo-2.7.55-win64.zip) — портативный desktop + сервер | 128,6 МБ |
-| [Leendexo_2.7.55_x64-setup.exe](build/2.7.55/Leendexo_2.7.55_x64-setup.exe) — установщик Windows | 81,9 МБ |
-| [SHA256SUMS.txt](build/2.7.55/SHA256SUMS.txt) | контрольные суммы |
+| [Leendexo-2.7.55-win64.zip](https://github.com/JeremyP42/Leendexo/releases/latest) — портативный desktop + сервер | 128,6 МБ |
+| [Leendexo_2.7.55_x64-setup.exe](https://github.com/JeremyP42/Leendexo/releases/latest) — установщик Windows | 81,9 МБ |
+| [SHA256SUMS.txt](https://github.com/JeremyP42/Leendexo/releases/latest) | контрольные суммы |
 
-Бинарные файлы хранятся через Git LFS. Полная документация, скриншоты, OCR-рантайм, лицензии и
-оба варианта запуска входят в портативный ZIP.
+Сборки прикрепляются к релизу как ассеты и в репозитории не хранятся. Полная документация,
+скриншоты, OCR-рантайм, лицензии и оба варианта запуска входят в портативный ZIP.
 
 ## Содержание
 
@@ -130,8 +133,8 @@ Visio или MHTML обрабатываются правильно.
 
 ## Скачать
 
-Скачайте файлы из таблицы в начале страницы или откройте каталог `build/<version>/`. Каждый
-релиз содержит:
+Скачайте файлы из таблицы в начале страницы или со страницы
+[Releases](https://github.com/JeremyP42/Leendexo/releases). Каждый релиз содержит:
 
 ```text
 Leendexo-<version>-win64.zip
@@ -211,19 +214,28 @@ Linux и macOS сборки поддерживаются исходным про
 
 ## Документация
 
-Полная двуязычная документация находится в портативном ZIP в каталоге `docs/`:
+Руководства для пользователя опубликованы в этом репозитории:
+
+- [Руководство по интерфейсу](docs/ui-guide_rus.md) — все экраны, предпросмотр и работа с клавиатуры;
+- [Настройки](docs/settings_rus.md) — все глобальные параметры и параметры индексов;
+- [HTTP API](docs/api_rus.md) — маршруты, токены и SSE-события;
+- [Устранение неполадок](docs/troubleshooting_rus.md) — типичные ошибки и способы их решения.
+
+Полная двуязычная документация также находится в портативном ZIP в каталоге `docs/`:
 
 | Документ | English | Русский |
 |---|---|---|
 | Архитектура | `docs/architecture.md` | `docs/architecture_rus.md` |
-| Руководство по интерфейсу | `docs/ui-guide.md` | `docs/ui-guide_rus.md` |
-| HTTP API | `docs/api.md` | `docs/api_rus.md` |
+| Руководство по интерфейсу | [docs/ui-guide.md](docs/ui-guide.md) | [docs/ui-guide_rus.md](docs/ui-guide_rus.md) |
+| HTTP API | [docs/api.md](docs/api.md) | [docs/api_rus.md](docs/api_rus.md) |
 | Сборка и развёртывание | `docs/deployment.md` | `docs/deployment_rus.md` |
 | Безопасность | `docs/security.md` | `docs/security_rus.md` |
-| Настройки | `docs/settings.md` | `docs/settings_rus.md` |
+| Настройки | [docs/settings.md](docs/settings.md) | [docs/settings_rus.md](docs/settings_rus.md) |
 | Каталог данных | `docs/data-layout.md` | `docs/data-layout_rus.md` |
 | Протокол экстракторов | `docs/extractor-protocol.md` | `docs/extractor-protocol_rus.md` |
-| Troubleshooting | `docs/troubleshooting.md` | `docs/troubleshooting_rus.md` |
+| Troubleshooting | [docs/troubleshooting.md](docs/troubleshooting.md) | [docs/troubleshooting_rus.md](docs/troubleshooting_rus.md) |
+
+Документы без ссылок входят только в портативный пакет.
 
 В API также входят `/api/system/usage` для загрузки ЦПУ/ОЗУ/ГПУ и
 `/api/indexes/{id}/source-stats` для статистики исходных директорий.
@@ -232,10 +244,14 @@ Linux и macOS сборки поддерживаются исходным про
 
 ```text
 README.md, README_rus.md   описание и быстрый старт
-build/<version>/           портативный ZIP, NSIS installer, SHA256SUMS.txt
+docs/                      руководство по интерфейсу, настройки, API, устранение неполадок
+docs/assets/               демонстрационный GIF в начале обоих README
 LICENSE                    лицензия проекта
 THIRD_PARTY_LICENSES.md    уведомления сторонних компонентов
 ```
+
+Каталог сборки (`build/`) игнорируется Git: портативный ZIP, установщик и `SHA256SUMS.txt`
+загружаются как ассеты релиза.
 
 Исходный код, скрипты сборки, тесты, кэши и локальные данные в этот репозиторий намеренно не
 входят.

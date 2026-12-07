@@ -2,15 +2,36 @@
 # Release-only repository
 #
 # Source code, tests, build scripts, caches and local data are not published.
-# Only the ready-to-use release artifacts, top-level README files and license
-# notices are tracked.
+# Only the top-level README files, release notes and license notices are
+# tracked. Ready-to-use Windows builds are attached to each GitHub Release and
+# are never committed, so the local build/ directory is ignored completely.
 # ---------------------------------------------------------------------------
 /*
 !/.gitignore
 !/.gitattributes
 !/README.md
 !/README_rus.md
+!/RELEASE_NOTES.md
 !/LICENSE
 !/THIRD_PARTY_LICENSES.md
-!/build/
-!/build/**
+
+# Build output is uploaded as a release asset, not stored in the repository.
+/build/
+
+# Only the user-facing guides, their screenshots, and the demo GIF are published.
+# Architecture, deployment, security, data-layout, and extractor-protocol docs
+# stay inside the portable package.
+!/docs/
+/docs/*
+!/docs/ui-guide.md
+!/docs/ui-guide_rus.md
+!/docs/settings.md
+!/docs/settings_rus.md
+!/docs/api.md
+!/docs/api_rus.md
+!/docs/troubleshooting.md
+!/docs/troubleshooting_rus.md
+!/docs/screenshots/
+!/docs/screenshots/**
+!/docs/assets/
+!/docs/assets/**

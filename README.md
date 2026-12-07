@@ -3,21 +3,25 @@
 **Local full-text search for documents, archives, email, and source code.**  
 Rust · Tantivy · SQLite · Axum · React · Tauri 2
 
-[Русский](README_rus.md) · [Latest build](#download) · [License](LICENSE)
+[UI guide](docs/ui-guide.md) · [Settings](docs/settings.md) · [HTTP API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) · [Русский](README_rus.md) · [Latest build](#download) · [License](LICENSE)
 
-> This repository is a **release-only** repository. It contains ready-to-use Windows builds and
-> the top-level README files; application source code is not published here.
+![Leendexo — search demo](docs/assets/leendexo-demo.gif)
+
+> This repository is a **release-only** repository. It contains the README files, release notes,
+> and license notices; ready-to-use Windows builds are attached to each GitHub Release. Application
+> source code and build output are not published here.
 
 ## Latest release — 2.7.55
 
 | Download | Size |
 |---|---:|
-| [Leendexo-2.7.55-win64.zip](build/2.7.55/Leendexo-2.7.55-win64.zip) — portable desktop + server | 128.6 MB |
-| [Leendexo_2.7.55_x64-setup.exe](build/2.7.55/Leendexo_2.7.55_x64-setup.exe) — Windows installer | 81.9 MB |
-| [SHA256SUMS.txt](build/2.7.55/SHA256SUMS.txt) | checksums |
+| [Leendexo-2.7.55-win64.zip](https://github.com/JeremyP42/Leendexo/releases/latest) — portable desktop + server | 128.6 MB |
+| [Leendexo_2.7.55_x64-setup.exe](https://github.com/JeremyP42/Leendexo/releases/latest) — Windows installer | 81.9 MB |
+| [SHA256SUMS.txt](https://github.com/JeremyP42/Leendexo/releases/latest) | checksums |
 
-Binary artifacts are stored with Git LFS. The full documentation, screenshots, OCR runtime,
-licenses, and both launchers are included inside the portable ZIP.
+Builds are attached to the release as assets and are not stored in the repository. The full
+documentation, screenshots, OCR runtime, licenses, and both launchers are included inside the
+portable ZIP.
 
 ## Contents
 
@@ -127,8 +131,8 @@ routed correctly.
 
 ## Download
 
-Download the latest files from the table at the top of this page or open the `build/<version>/`
-directory. Every release contains:
+Download the latest files from the table at the top of this page or from the
+[Releases](https://github.com/JeremyP42/Leendexo/releases) page. Every release contains:
 
 ```text
 Leendexo-<version>-win64.zip
@@ -207,19 +211,28 @@ The full portable package includes `docs/security.md` and `docs/security_rus.md`
 
 ## Documentation
 
-Full bilingual documentation is included in the portable ZIP under `docs/`:
+The user-facing guides are published in this repository:
+
+- [UI guide](docs/ui-guide.md) — every screen, the preview pane, and the keyboard workflow;
+- [Settings reference](docs/settings.md) — all global and per-index options;
+- [HTTP API](docs/api.md) — routes, tokens, and SSE events;
+- [Troubleshooting](docs/troubleshooting.md) — common errors and how to fix them.
+
+Full bilingual documentation is also included in the portable ZIP under `docs/`:
 
 | Document | English | Русский |
 |---|---|---|
 | Architecture | `docs/architecture.md` | `docs/architecture_rus.md` |
-| UI guide | `docs/ui-guide.md` | `docs/ui-guide_rus.md` |
-| HTTP API | `docs/api.md` | `docs/api_rus.md` |
+| UI guide | [docs/ui-guide.md](docs/ui-guide.md) | [docs/ui-guide_rus.md](docs/ui-guide_rus.md) |
+| HTTP API | [docs/api.md](docs/api.md) | [docs/api_rus.md](docs/api_rus.md) |
 | Build and deployment | `docs/deployment.md` | `docs/deployment_rus.md` |
 | Security | `docs/security.md` | `docs/security_rus.md` |
-| Settings reference | `docs/settings.md` | `docs/settings_rus.md` |
+| Settings reference | [docs/settings.md](docs/settings.md) | [docs/settings_rus.md](docs/settings_rus.md) |
 | Data layout | `docs/data-layout.md` | `docs/data-layout_rus.md` |
 | Extractor protocol | `docs/extractor-protocol.md` | `docs/extractor-protocol_rus.md` |
-| Troubleshooting | `docs/troubleshooting.md` | `docs/troubleshooting_rus.md` |
+| Troubleshooting | [docs/troubleshooting.md](docs/troubleshooting.md) | [docs/troubleshooting_rus.md](docs/troubleshooting_rus.md) |
+
+Links without markup ship inside the portable package only.
 
 The packaged API reference also includes `/api/system/usage` for CPU/RAM/GPU utilization and
 `/api/indexes/{id}/source-stats` for source-directory statistics.
@@ -228,10 +241,14 @@ The packaged API reference also includes `/api/system/usage` for CPU/RAM/GPU uti
 
 ```text
 README.md, README_rus.md   release notes and quick start
-build/<version>/           portable ZIP, NSIS installer, SHA256SUMS.txt
+docs/                      UI guide, settings, HTTP API, troubleshooting, screenshots
+docs/assets/               demo GIF used at the top of both READMEs
 LICENSE                    project license
 THIRD_PARTY_LICENSES.md    third-party notices
 ```
+
+Build output (`build/`) is ignored by Git: the portable ZIP, the installer, and `SHA256SUMS.txt`
+are uploaded as release assets instead.
 
 Source code, build scripts, tests, caches, and local data are intentionally excluded from this
 release repository.
